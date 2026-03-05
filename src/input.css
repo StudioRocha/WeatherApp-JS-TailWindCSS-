@@ -1,0 +1,237 @@
+@import "tailwindcss";
+/* プロジェクトルートの HTML をスキャン（v4） */
+@source "../";
+
+/* daisyUI：全テーマを有効化（data-theme で切り替え） */
+@plugin "daisyui" {
+  themes: all;
+}
+
+/* ========== レイアウト（@apply で HTML を見やすく） ========== */
+
+.app-body {
+  @apply min-h-screen bg-base-200 flex flex-col px-4 sm:px-6 md:px-8 overflow-x-hidden;
+}
+
+.app-header {
+  @apply bg-primary text-primary-content shadow-md sticky top-0 z-10 -mx-4 sm:-mx-6 md:-mx-8;
+}
+
+.app-header-inner {
+  @apply flex flex-wrap items-center justify-between gap-3 w-full max-w-6xl mx-auto px-4 py-3 sm:px-6 sm:py-4 md:px-8;
+}
+
+.app-title {
+  @apply text-lg font-bold sm:text-xl md:text-2xl;
+}
+
+.app-main {
+  @apply flex-1 w-full box-border mt-2 mb-4 sm:mt-3 sm:mb-6 md:mt-4 md:mb-8;
+}
+
+.app-main-inner {
+  @apply max-w-6xl mx-auto px-4 pt-2 pb-4 sm:px-6 sm:pt-3 sm:pb-6 md:px-8 md:pt-4 md:pb-8;
+}
+
+/* 地域選択（daisyUI の form-control / label / select は HTML に記述） */
+.form-area {
+  @apply w-full max-w-xs mb-6;
+}
+
+.app-header .form-area {
+  @apply mb-0 mt-0 max-w-none;
+}
+
+.app-header .form-area .label {
+  @apply mt-0 mb-0;
+}
+
+.app-header .form-area .select,
+.app-header #btn-refresh {
+  height: 2.25rem !important;
+  min-height: 2.25rem !important;
+  padding-top: 0.25rem !important;
+  padding-bottom: 0.25rem !important;
+  margin: 0;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.25rem;
+}
+
+.form-label-text {
+  @apply font-medium;
+}
+
+/* エラー・ローディング */
+.error-alert {
+  @apply mb-4 hidden;
+}
+
+.forecast-content-wrap {
+  @apply relative;
+}
+.forecast-content-wrap.is-loading {
+  min-height: 280px;
+}
+.loading-overlay {
+  @apply absolute inset-0 hidden items-center justify-center bg-base-200/80 z-10;
+}
+.loading-overlay.is-visible {
+  @apply flex items-center justify-center;
+}
+.loading-overlay-spinner {
+  @apply loading loading-spinner loading-lg text-primary;
+}
+
+/* 予報エリア */
+.forecast-content {
+  @apply space-y-6;
+}
+
+.forecast-report-time {
+  @apply text-sm text-base-content/80 text-center mt-0;
+}
+
+.forecast-credit {
+  @apply text-xs text-base-content/60 text-center mt-1;
+}
+
+.section-title {
+  @apply text-lg font-bold mb-3;
+}
+
+.forecast-three-day {
+  @apply flex flex-wrap gap-4;
+}
+
+.forecast-three-day .forecast-card {
+  @apply flex-1 min-w-[280px] rounded-2xl min-h-[420px];
+}
+
+/* 今日・明日カード（JSで生成） */
+.forecast-card {
+  @apply card bg-base-100 shadow-md;
+}
+.forecast-card-body {
+  @apply card-body p-4;
+}
+.forecast-card-title {
+  @apply card-title text-base;
+}
+.forecast-card-weather {
+  @apply flex items-center gap-2 text-sm font-medium text-base-content;
+}
+.forecast-card-weather-text {
+  @apply text-xl font-semibold;
+}
+.forecast-card-icon {
+  @apply text-5xl;
+}
+.forecast-card-meta {
+  @apply flex gap-2 mt-1 text-sm;
+}
+.forecast-card-temp-min-value {
+  @apply font-semibold text-blue-500;
+}
+.forecast-card-temp-max-value {
+  @apply font-semibold text-orange-500;
+}
+
+/* カード読み込み中（レイアウト維持のため2枚のスケルトンを表示・高さは .forecast-three-day .forecast-card の min-h に合わせる） */
+.forecast-card.forecast-card-skeleton {
+  @apply flex items-center justify-center;
+}
+.forecast-card-skeleton .forecast-cards-loading-spinner {
+  @apply loading loading-spinner loading-lg text-primary;
+}
+
+/* 週間予報テーブル（JSで生成） */
+.forecast-weekly-wrap {
+  @apply overflow-x-auto;
+}
+.forecast-weekly-table {
+  @apply table table-zebra table-sm;
+}
+.forecast-weekly-row {
+  @apply cursor-pointer transition-colors;
+}
+.forecast-weekly-row:hover {
+  @apply bg-base-300/50;
+}
+.forecast-weekly-date {
+  @apply font-semibold;
+}
+.forecast-weekly-weather {
+  @apply inline-flex items-center gap-1;
+}
+
+/* 24時間気温グラフ（カード内） */
+.temp-chart-figure {
+  @apply block mt-3;
+}
+.temp-chart-svg {
+  @apply max-w-full h-auto w-full;
+  min-height: 100px;
+}
+.temp-chart-y-axis {
+  font-size: 10px;
+  @apply text-base-content/50;
+}
+.temp-chart-grid-line {
+  stroke: currentColor;
+  stroke-opacity: 0.2;
+  stroke-width: 1;
+}
+.temp-chart-polyline {
+  fill: none;
+  stroke: #eab308;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.temp-chart-labels {
+  font-size: 8px;
+  text-anchor: middle;
+  @apply text-base-content fill-current;
+}
+.temp-chart-x-labels {
+  font-size: 9px;
+  text-anchor: middle;
+  @apply text-base-content/60;
+}
+
+/* 降水確率帯グラフ（カード内） */
+.pop-chart-figure {
+  @apply block mt-3;
+}
+.pop-chart-svg {
+  @apply max-w-full h-auto w-full;
+  min-height: 56px;
+}
+.pop-chart-bar-bg {
+  fill: currentColor;
+  opacity: 0.12;
+}
+.pop-chart-bar-fill {
+  fill: #3b82f6;
+}
+.pop-chart-time-label {
+  font-size: 9px;
+  text-anchor: middle;
+  @apply text-base-content/70;
+}
+.pop-chart-pct {
+  font-size: 9px;
+  text-anchor: middle;
+  fill: #1e3a5f;
+}
+
+.chart-caption {
+  @apply text-sm font-medium text-base-content/80 mb-1;
+}
+
+.temp-chart-figcaption,
+.pop-chart-figcaption {
+  @apply sr-only;
+}
